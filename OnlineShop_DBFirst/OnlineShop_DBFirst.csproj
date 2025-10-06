@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.props" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{9FB20CDE-02CD-456E-A9D5-94060FB74B84}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>OnlineShop_DBFirst</RootNamespace>
+    <AssemblyName>OnlineShop_DBFirst</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.5.1\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Security" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
+  </ItemGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </ApplicationDefinition>
+    <Compile Include="Interfaces\IRequiredFieldsFilled.cs" />
+    <Compile Include="UserControls\NumericEntryControl.xaml.cs">
+      <DependentUpon>NumericEntryControl.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Windows\Abstracts\BaseChangeWindow.cs" />
+    <Compile Include="Windows\Added\AddOrder.xaml.cs">
+      <DependentUpon>AddOrder.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Windows\Added\AddProduct.xaml.cs">
+      <DependentUpon>AddProduct.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Windows\Added\AddUser.xaml.cs">
+      <DependentUpon>AddUser.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="UserControls\LabeledTextBox.xaml.cs">
+      <DependentUpon>LabeledTextBox.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Windows\Added\AddWarehouse.xaml.cs">
+      <DependentUpon>AddWarehouse.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Windows\Added\AddWindow.xaml.cs">
+      <DependentUpon>AddWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="All_category.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="All_pictures.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="All_products.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="All_users_info.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="All_warhouses.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="categories.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="ConvertHelper.cs" />
+    <Compile Include="DataLayers\DL.cs" />
+    <Compile Include="Get_products_total_quantity_for_each_category.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Get_total_quantity_for_each_product.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Models\StoredProcedurs\GetProductsPaginated.cs" />
+    <Compile Include="Models\StoredProcedurs\GetProductsTotalQuantityForTwoCategories.cs" />
+    <Compile Include="Models\StoredProcedurs\OrdersByUserAndDateRange.cs" />
+    <Compile Include="Models\Tables\CategoryModel.cs" />
+    <Compile Include="Models\Tables\OrderHistoryModel.cs" />
+    <Compile Include="Models\Tables\OrderItemModel.cs" />
+    <Compile Include="Models\Tables\OrderModel.cs" />
+    <Compile Include="Models\Tables\OrderStatusModel.cs" />
+    <Compile Include="Models\Tables\PictureModel.cs" />
+    <Compile Include="Models\Tables\ProductCategoryModel.cs" />
+    <Compile Include="Models\Tables\ProductModel.cs" />
+    <Compile Include="Models\Tables\ProductWarehouseModel.cs" />
+    <Compile Include="Models\Tables\UserModel.cs" />
+    <Compile Include="Models\Tables\WarehouseModel.cs" />
+    <Compile Include="Models\Views\AllUsersInfo.cs" />
+    <Compile Include="Models\StoredProcedurs\FindProductByTitleAndPriceRange.cs" />
+    <Compile Include="Models\Views\GetProductsTotalQuantityForEachCategory.cs" />
+    <Compile Include="Models\Views\GetTotalQuantityForEachProduct.cs" />
+    <Compile Include="Models\Views\Top5UsersByOrdersCount.cs" />
+    <Compile Include="Models\Views\UsersByOrdersCount.cs" />
+    <Compile Include="OnlineShopEDM.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Operation.cs" />
+    <Compile Include="orders.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="order_history.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="order_items.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="order_statuses.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="PictureHelper.cs" />
+    <Compile Include="pictures.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="products.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="products_warehouses.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Top5_users_by_orders_count.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="users.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Users_by_orders_count.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="warehouses.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Windows\Changed\ChangeProduct.xaml.cs">
+      <DependentUpon>ChangeProduct.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Windows\Changed\ChangeUser.xaml.cs">
+      <DependentUpon>ChangeUser.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Windows\Changed\ChangeWarehouse.xaml.cs">
+      <DependentUpon>ChangeWarehouse.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Windows\Changed\ChangeWindow.xaml.cs">
+      <DependentUpon>ChangeWindow.xaml</DependentUpon>
+    </Compile>
+    <Page Include="UserControls\NumericEntryControl.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Page Include="Windows\Added\AddOrder.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Windows\Added\AddProduct.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Windows\Added\AddUser.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="UserControls\LabeledTextBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Windows\Added\AddWarehouse.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Windows\Added\AddWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Find_product_by_title_and_price_range_Result.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Get_products_paginated_Result.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Get_products_total_quantity_for_two_categories_Result.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="Windows\Changed\ChangeProduct.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Windows\Changed\ChangeUser.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Windows\Changed\ChangeWarehouse.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Windows\Changed\ChangeWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="OnlineShopEDM.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>OnlineShopEDM.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="OnlineShopEDM.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>OnlineShopEDM.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="Orders_by_user_and_date_range_Result.cs">
+      <DependentUpon>OnlineShopEDM.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Resources.resx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EntityDeploy Include="OnlineShopEDM.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>OnlineShopEDM.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="OnlineShopEDM.edmx.diagram">
+      <DependentUpon>OnlineShopEDM.edmx</DependentUpon>
+    </None>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="Images\AirPods_Pro.jpg" />
+    <Resource Include="Images\Ball_Adidas.jpg" />
+    <Resource Include="Images\DeLonghi.jpg" />
+    <Resource Include="Images\Mi_Band_6.jpg" />
+    <Resource Include="Images\Notebook_HP_Pavilion.png" />
+    <Resource Include="Images\PocketBook.jpg" />
+    <Resource Include="Images\ProForm.jpg" />
+    <Resource Include="Images\ProFormPro.jpg" />
+    <Resource Include="Images\Samsung_Galaxy_S21.jpg" />
+    <Content Include="OnlineShopEDM.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>OnlineShopEDM.Context.cs</LastGenOutput>
+      <DependentUpon>OnlineShopEDM.edmx</DependentUpon>
+    </Content>
+    <Content Include="OnlineShopEDM.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>OnlineShopEDM.edmx</DependentUpon>
+      <LastGenOutput>OnlineShopEDM.cs</LastGenOutput>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Данный проект ссылается на пакеты NuGet, отсутствующие на этом компьютере. Используйте восстановление пакетов NuGet, чтобы скачать их.  Дополнительную информацию см. по адресу: http://go.microsoft.com/fwlink/?LinkID=322105. Отсутствует следующий файл: {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.props'))" />
+    <Error Condition="!Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\EntityFramework.6.5.1\build\EntityFramework.targets'))" />
+  </Target>
+  <Import Project="..\packages\EntityFramework.6.5.1\build\EntityFramework.targets" Condition="Exists('..\packages\EntityFramework.6.5.1\build\EntityFramework.targets')" />
+</Project>

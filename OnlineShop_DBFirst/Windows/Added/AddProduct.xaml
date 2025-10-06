@@ -1,0 +1,71 @@
+﻿<Window
+    x:Class="OnlineShop_DBFirst.Windows.AddProduct"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:OnlineShop_DBFirst.Windows"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:uc="clr-namespace:OnlineShop_DBFirst.UserControls"
+    Title="AddProduct"
+    Width="470"
+    Height="300"
+    WindowStartupLocation="CenterOwner"
+    mc:Ignorable="d">
+    <Grid Margin="5">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <uc:LabeledTextBox
+            x:Name="uc_Title"
+            Title="Название продукта:"
+            Height="50"
+            Margin="0,0,0,10"
+            LostFocus="uc_Title_LostFocus"
+            MaxLength="200" />
+        <uc:LabeledTextBox
+            x:Name="uc_Descryption"
+            Title="Описание продукта:"
+            Grid.Row="1"
+            Height="50"
+            Margin="0,0,0,10"
+            LostFocus="uc_Descryption_LostFocus"
+            MaxLength="1000" />
+        <Label
+            Grid.Row="2"
+            Height="25"
+            Content="Цена продукта:" />
+        <uc:NumericEntryControl
+            x:Name="uc_Price"
+            Grid.Row="3"
+            Height="25"
+            LostFocus="uc_Price_LostFocus"
+            HorizontalAlignment="Left"/>
+
+        <StackPanel
+            Grid.Row="4"
+            Height="50"
+            Margin="0 30 0 0"
+            Orientation="Horizontal">
+            <Button
+                Name="bt_Add"
+                Width="140"
+                Height="30"
+                Margin="30,5,5,5"
+                Click="bt_Add_Click"
+                Content="Добавить"
+                IsEnabled="False" />
+            <Button
+                Name="bt_Cancel"
+                Width="140"
+                Height="30"
+                Margin="110,5,5,5"
+                Click="bt_Cancel_Click"
+                Content="Отмена" />
+        </StackPanel>
+    </Grid>
+</Window>

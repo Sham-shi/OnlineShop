@@ -1,0 +1,69 @@
+﻿<Window
+    x:Class="OnlineShop_DBFirst.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:OnlineShop_DBFirst"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    Title="OnlineShop"
+    Width="1000"
+    Height="450"
+    mc:Ignorable="d">
+    <StackPanel Margin="5">
+        <StackPanel Orientation="Horizontal">
+            <ComboBox
+                Name="cb_Operations"
+                Width="350"
+                Margin="5"
+                HorizontalAlignment="Left"
+                SelectionChanged="cb_Operations_SelectionChanged" />
+        </StackPanel>
+        <StackPanel
+            Height="300"
+            Margin="5"
+            Orientation="Horizontal">
+            <DataGrid
+                Name="dg_ShowTables"
+                Width="655"
+                Margin="5,0,0,0"
+                AutoGenerateColumns="True"
+                IsReadOnly="True"
+                SelectionChanged="dg_ShowTables_SelectionChanged" />
+            <Image
+                Name="ProductImage"
+                Margin="10,10,5,5"
+                HorizontalAlignment="Left" />
+        </StackPanel>
+        <StackPanel Margin="10" Orientation="Horizontal">
+            <Button
+                x:Name="bt_Clear"
+                Width="140"
+                Height="30"
+                Click="bt_Clear_Click"
+                Content="Очистить" />
+            <Button
+                x:Name="bt_Order"
+                Width="140"
+                Height="30"
+                Margin="250,0,0,0"
+                Click="bt_Order_Click"
+                Content="Заказать"
+                Visibility="Hidden" />
+            <Button
+                x:Name="bt_Add"
+                Width="140"
+                Height="30"
+                Margin="50,0,0,0"
+                Click="bt_Add_Click"
+                Content="Добавить" />
+            <Button
+                x:Name="bt_Change"
+                Width="140"
+                Height="30"
+                Margin="50,0,0,0"
+                Click="bt_Change_Click"
+                Content="Изменить" />
+        </StackPanel>
+
+    </StackPanel>
+</Window>

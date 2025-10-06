@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="5b64b683f68f43e59d11402832866a0c" Name="Diagram1">
+        <EntityTypeShape EntityType="OnlineShopEkz_DBModel.categories" Width="1.5" PointX="0.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="OnlineShopEkz_DBModel.order_history" Width="1.5" PointX="4.625" PointY="11.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="OnlineShopEkz_DBModel.order_items" Width="1.5" PointX="5.25" PointY="4.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="OnlineShopEkz_DBModel.order_statuses" Width="1.5" PointX="8.875" PointY="10.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="OnlineShopEkz_DBModel.orders" Width="1.5" PointX="5.375" PointY="7.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="OnlineShopEkz_DBModel.pictures" Width="1.5" PointX="1.375" PointY="7.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="OnlineShopEkz_DBModel.products" Width="1.5" PointX="3" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="OnlineShopEkz_DBModel.products_warehouses" Width="1.875" PointX="4" PointY="1.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="OnlineShopEkz_DBModel.users" Width="1.5" PointX="2.5" PointY="10" IsExpanded="true" />
+        <EntityTypeShape EntityType="OnlineShopEkz_DBModel.warehouses" Width="1.5" PointX="1" PointY="1.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="OnlineShopEkz_DBModel.All_users_info" Width="1.5" PointX="7.75" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="OnlineShopEkz_DBModel.Get_products_total_quantity_for_each_category" Width="1.5" PointX="7.75" PointY="5.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="OnlineShopEkz_DBModel.Get_total_quantity_for_each_product" Width="1.5" PointX="11.875" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="OnlineShopEkz_DBModel.Top5_users_by_orders_count" Width="1.5" PointX="9.875" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="OnlineShopEkz_DBModel.Users_by_orders_count" Width="1.5" PointX="9.75" PointY="5.25" IsExpanded="true" />
+        <AssociationConnector Association="OnlineShopEkz_DBModel.FK_dbo_order_history_dbo_order_statuses_new_status_id" ManuallyRouted="false" />
+        <AssociationConnector Association="OnlineShopEkz_DBModel.FK_dbo_order_history_dbo_order_statuses_previous_status_id" ManuallyRouted="false" />
+        <AssociationConnector Association="OnlineShopEkz_DBModel.FK_dbo_order_history_dbo_orders_order_id" ManuallyRouted="false" />
+        <AssociationConnector Association="OnlineShopEkz_DBModel.FK_dbo_order_items_dbo_orders_order_id" ManuallyRouted="false" />
+        <AssociationConnector Association="OnlineShopEkz_DBModel.FK_dbo_order_items_dbo_products_product_id" ManuallyRouted="false" />
+        <AssociationConnector Association="OnlineShopEkz_DBModel.FK_dbo_orders_dbo_order_statuses_status_id" ManuallyRouted="false" />
+        <AssociationConnector Association="OnlineShopEkz_DBModel.FK_dbo_orders_dbo_users_user_id" ManuallyRouted="false" />
+        <AssociationConnector Association="OnlineShopEkz_DBModel.FK_dbo_pictures_dbo_products_product_id" ManuallyRouted="false" />
+        <AssociationConnector Association="OnlineShopEkz_DBModel.FK_dbo_products_warehouses_dbo_products_product_id" ManuallyRouted="false" />
+        <AssociationConnector Association="OnlineShopEkz_DBModel.FK_dbo_products_warehouses_dbo_warehouses_warehouse_id" ManuallyRouted="false" />
+        <AssociationConnector Association="OnlineShopEkz_DBModel.products_categories" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="OnlineShopEkz_DBModel.All_category" Width="1.5" PointX="11.75" PointY="7.5" />
+        <EntityTypeShape EntityType="OnlineShopEkz_DBModel.All_pictures" Width="1.5" PointX="11.75" PointY="9.625" />
+        <EntityTypeShape EntityType="OnlineShopEkz_DBModel.All_products" Width="1.5" PointX="11.875" PointY="3.25" />
+        <EntityTypeShape EntityType="OnlineShopEkz_DBModel.All_warhouses" Width="1.5" PointX="11.875" PointY="5.375" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

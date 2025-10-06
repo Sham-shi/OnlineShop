@@ -1,0 +1,1385 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="Хранилище OnlineShopEkz_DBModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="categories">
+          <Key>
+            <PropertyRef Name="category_id" />
+          </Key>
+          <Property Name="category_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="title" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="description" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="order_history">
+          <Key>
+            <PropertyRef Name="history_id" />
+          </Key>
+          <Property Name="history_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="order_id" Type="int" Nullable="false" />
+          <Property Name="previous_status_id" Type="int" />
+          <Property Name="new_status_id" Type="int" Nullable="false" />
+          <Property Name="change_date" Type="datetime" />
+          <Property Name="comment" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="order_items">
+          <Key>
+            <PropertyRef Name="order_item_id" />
+          </Key>
+          <Property Name="order_item_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="order_id" Type="int" Nullable="false" />
+          <Property Name="product_id" Type="int" Nullable="false" />
+          <Property Name="quantity" Type="int" />
+          <Property Name="price" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+        </EntityType>
+        <EntityType Name="order_statuses">
+          <Key>
+            <PropertyRef Name="status_id" />
+          </Key>
+          <Property Name="status_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="status_name" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="description" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="orders">
+          <Key>
+            <PropertyRef Name="order_id" />
+          </Key>
+          <Property Name="order_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="user_id" Type="int" Nullable="false" />
+          <Property Name="order_date" Type="datetime" />
+          <Property Name="total_amount" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="status_id" Type="int" Nullable="false" />
+          <Property Name="delivery_address" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="pictures">
+          <Key>
+            <PropertyRef Name="picture_id" />
+          </Key>
+          <Property Name="picture_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="title" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="picture" Type="varbinary(max)" />
+          <Property Name="product_id" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="products">
+          <Key>
+            <PropertyRef Name="product_id" />
+          </Key>
+          <Property Name="product_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="title" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="description" Type="nvarchar" MaxLength="1000" />
+          <Property Name="price" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="added_date" Type="datetime" />
+        </EntityType>
+        <EntityType Name="products_categories">
+          <Key>
+            <PropertyRef Name="product_id" />
+            <PropertyRef Name="category_id" />
+          </Key>
+          <Property Name="product_id" Type="int" Nullable="false" />
+          <Property Name="category_id" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="products_warehouses">
+          <Key>
+            <PropertyRef Name="product_id" />
+            <PropertyRef Name="warehouse_id" />
+          </Key>
+          <Property Name="product_id" Type="int" Nullable="false" />
+          <Property Name="warehouse_id" Type="int" Nullable="false" />
+          <Property Name="quantity" Type="int" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="user_id" />
+          </Key>
+          <Property Name="user_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="password" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="first_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="last_name" Type="nvarchar" MaxLength="100" />
+          <Property Name="middle_name" Type="nvarchar" MaxLength="100" />
+          <Property Name="email" Type="nvarchar" MaxLength="255" />
+          <Property Name="phone" Type="nvarchar" MaxLength="20" />
+          <Property Name="registration_date" Type="datetime" />
+        </EntityType>
+        <EntityType Name="warehouses">
+          <Key>
+            <PropertyRef Name="warehouse_id" />
+          </Key>
+          <Property Name="warehouse_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="title" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="address" Type="nvarchar" MaxLength="500" Nullable="false" />
+        </EntityType>
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "OnlineShopEkz_DB.dbo.All_category" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="All_category">
+          <Key>
+            <PropertyRef Name="category_id" />
+            <PropertyRef Name="title" />
+          </Key>
+          <Property Name="category_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="title" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="description" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "OnlineShopEkz_DB.dbo.All_pictures" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="All_pictures">
+          <Key>
+            <PropertyRef Name="picture_id" />
+            <PropertyRef Name="title" />
+            <PropertyRef Name="product_id" />
+          </Key>
+          <Property Name="picture_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="title" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="picture" Type="varbinary(max)" />
+          <Property Name="product_id" Type="int" Nullable="false" />
+        </EntityType>
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "OnlineShopEkz_DB.dbo.All_products" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="All_products">
+          <Key>
+            <PropertyRef Name="title" />
+            <PropertyRef Name="price" />
+          </Key>
+          <Property Name="title" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="description" Type="nvarchar" MaxLength="1000" />
+          <Property Name="price" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="picture" Type="varbinary(max)" />
+        </EntityType>
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "OnlineShopEkz_DB.dbo.All_users_info" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="All_users_info">
+          <Key>
+            <PropertyRef Name="user_id" />
+            <PropertyRef Name="login" />
+            <PropertyRef Name="first_name" />
+          </Key>
+          <Property Name="user_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="first_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="last_name" Type="nvarchar" MaxLength="100" />
+          <Property Name="middle_name" Type="nvarchar" MaxLength="100" />
+          <Property Name="email" Type="nvarchar" MaxLength="255" />
+          <Property Name="phone" Type="nvarchar" MaxLength="20" />
+          <Property Name="registration_date" Type="datetime" />
+        </EntityType>
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "OnlineShopEkz_DB.dbo.All_warhouses" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="All_warhouses">
+          <Key>
+            <PropertyRef Name="warehouse_id" />
+            <PropertyRef Name="title" />
+            <PropertyRef Name="address" />
+          </Key>
+          <Property Name="warehouse_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="title" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="address" Type="nvarchar" MaxLength="500" Nullable="false" />
+        </EntityType>
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "OnlineShopEkz_DB.dbo.Get_products_total_quantity_for_each_category" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="Get_products_total_quantity_for_each_category">
+          <Key>
+            <PropertyRef Name="category" />
+          </Key>
+          <Property Name="category" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="total_quantity" Type="int" />
+        </EntityType>
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "OnlineShopEkz_DB.dbo.Get_total_quantity_for_each_product" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="Get_total_quantity_for_each_product">
+          <Key>
+            <PropertyRef Name="category" />
+          </Key>
+          <Property Name="category" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="product" Type="nvarchar" MaxLength="200" />
+          <Property Name="total_quantity" Type="int" />
+        </EntityType>
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "OnlineShopEkz_DB.dbo.Top5_users_by_orders_count" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="Top5_users_by_orders_count">
+          <Key>
+            <PropertyRef Name="login" />
+            <PropertyRef Name="first_name" />
+          </Key>
+          <Property Name="login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="first_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="last_name" Type="nvarchar" MaxLength="100" />
+          <Property Name="email" Type="nvarchar" MaxLength="255" />
+          <Property Name="phone" Type="nvarchar" MaxLength="20" />
+          <Property Name="registration_date" Type="datetime" />
+          <Property Name="orders_count" Type="int" />
+        </EntityType>
+        <!--Ошибки, обнаруженные при создании:
+предупреждение 6002: В таблице или представлении "OnlineShopEkz_DB.dbo.Users_by_orders_count" не определен первичный ключ. Ключ был выведен, а определение таблицы или представления было создано в режиме только для чтения.-->
+        <EntityType Name="Users_by_orders_count">
+          <Key>
+            <PropertyRef Name="login" />
+            <PropertyRef Name="first_name" />
+          </Key>
+          <Property Name="login" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="first_name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="last_name" Type="nvarchar" MaxLength="100" />
+          <Property Name="email" Type="nvarchar" MaxLength="255" />
+          <Property Name="phone" Type="nvarchar" MaxLength="20" />
+          <Property Name="registration_date" Type="datetime" />
+          <Property Name="orders_count" Type="int" />
+        </EntityType>
+        <Association Name="FK_dbo_order_history_dbo_order_statuses_new_status_id">
+          <End Role="order_statuses" Type="Self.order_statuses" Multiplicity="1" />
+          <End Role="order_history" Type="Self.order_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="order_statuses">
+              <PropertyRef Name="status_id" />
+            </Principal>
+            <Dependent Role="order_history">
+              <PropertyRef Name="new_status_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_order_history_dbo_order_statuses_previous_status_id">
+          <End Role="order_statuses" Type="Self.order_statuses" Multiplicity="0..1" />
+          <End Role="order_history" Type="Self.order_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="order_statuses">
+              <PropertyRef Name="status_id" />
+            </Principal>
+            <Dependent Role="order_history">
+              <PropertyRef Name="previous_status_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_order_history_dbo_orders_order_id">
+          <End Role="orders" Type="Self.orders" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="order_history" Type="Self.order_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="orders">
+              <PropertyRef Name="order_id" />
+            </Principal>
+            <Dependent Role="order_history">
+              <PropertyRef Name="order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_order_items_dbo_orders_order_id">
+          <End Role="orders" Type="Self.orders" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="order_items" Type="Self.order_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="orders">
+              <PropertyRef Name="order_id" />
+            </Principal>
+            <Dependent Role="order_items">
+              <PropertyRef Name="order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_order_items_dbo_products_product_id">
+          <End Role="products" Type="Self.products" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="order_items" Type="Self.order_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="products">
+              <PropertyRef Name="product_id" />
+            </Principal>
+            <Dependent Role="order_items">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_orders_dbo_order_statuses_status_id">
+          <End Role="order_statuses" Type="Self.order_statuses" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="order_statuses">
+              <PropertyRef Name="status_id" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="status_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_orders_dbo_users_user_id">
+          <End Role="users" Type="Self.users" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_pictures_dbo_products_product_id">
+          <End Role="products" Type="Self.products" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="pictures" Type="Self.pictures" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="products">
+              <PropertyRef Name="product_id" />
+            </Principal>
+            <Dependent Role="pictures">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_products_categories_dbo_categories_category_id">
+          <End Role="categories" Type="Self.categories" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="products_categories" Type="Self.products_categories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="categories">
+              <PropertyRef Name="category_id" />
+            </Principal>
+            <Dependent Role="products_categories">
+              <PropertyRef Name="category_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_products_categories_dbo_products_product_id">
+          <End Role="products" Type="Self.products" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="products_categories" Type="Self.products_categories" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="products">
+              <PropertyRef Name="product_id" />
+            </Principal>
+            <Dependent Role="products_categories">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_products_warehouses_dbo_products_product_id">
+          <End Role="products" Type="Self.products" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="products_warehouses" Type="Self.products_warehouses" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="products">
+              <PropertyRef Name="product_id" />
+            </Principal>
+            <Dependent Role="products_warehouses">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_products_warehouses_dbo_warehouses_warehouse_id">
+          <End Role="warehouses" Type="Self.warehouses" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="products_warehouses" Type="Self.products_warehouses" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="warehouses">
+              <PropertyRef Name="warehouse_id" />
+            </Principal>
+            <Dependent Role="products_warehouses">
+              <PropertyRef Name="warehouse_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="Add_category" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="title" Type="nvarchar" Mode="In" />
+          <Parameter Name="description" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="Add_order" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="user_id" Type="int" Mode="In" />
+          <Parameter Name="product_id" Type="int" Mode="In" />
+          <Parameter Name="quantity" Type="int" Mode="In" />
+          <Parameter Name="delivery_address" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="Add_product" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="title" Type="nvarchar" Mode="In" />
+          <Parameter Name="description" Type="nvarchar" Mode="In" />
+          <Parameter Name="price" Type="decimal" Mode="In" />
+        </Function>
+        <Function Name="Add_products_categories" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="product_id" Type="int" Mode="In" />
+          <Parameter Name="category_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Add_user" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="login" Type="nvarchar" Mode="In" />
+          <Parameter Name="password" Type="nvarchar" Mode="In" />
+          <Parameter Name="first_name" Type="nvarchar" Mode="In" />
+          <Parameter Name="last_name" Type="nvarchar" Mode="In" />
+          <Parameter Name="middle_name" Type="nvarchar" Mode="In" />
+          <Parameter Name="email" Type="nvarchar" Mode="In" />
+          <Parameter Name="phone" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="Add_warehouse" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="title" Type="nvarchar" Mode="In" />
+          <Parameter Name="address" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="Find_product_by_title_and_price_range" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="title" Type="nvarchar" Mode="In" />
+          <Parameter Name="initial_price" Type="decimal" Mode="In" />
+          <Parameter Name="final_price" Type="decimal" Mode="In" />
+        </Function>
+        <Function Name="Get_pictureBytes_by_product_id" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="product_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Get_product_by_category" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="category_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Get_products_paginated" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="page_number" Type="int" Mode="In" />
+          <Parameter Name="page_size" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Get_products_total_quantity_for_two_categories" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="first_category_id" Type="int" Mode="In" />
+          <Parameter Name="second_category_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="Get_quantity_by_product_id" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="product_id" Type="int" Mode="In" />
+          <Parameter Name="quantity" Type="int" Mode="InOut" />
+        </Function>
+        <Function Name="Orders_by_user_and_date_range" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="user_id" Type="int" Mode="In" />
+          <Parameter Name="initial_date" Type="date" Mode="In" />
+          <Parameter Name="final_date" Type="date" Mode="In" />
+        </Function>
+        <EntityContainer Name="Хранилище OnlineShopEkz_DBModelContainer">
+          <EntitySet Name="categories" EntityType="Self.categories" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="order_history" EntityType="Self.order_history" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="order_items" EntityType="Self.order_items" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="order_statuses" EntityType="Self.order_statuses" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="orders" EntityType="Self.orders" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="pictures" EntityType="Self.pictures" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="products" EntityType="Self.products" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="products_categories" EntityType="Self.products_categories" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="products_warehouses" EntityType="Self.products_warehouses" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="users" EntityType="Self.users" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="warehouses" EntityType="Self.warehouses" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="All_category" EntityType="Self.All_category" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [All_category].[category_id] AS [category_id], 
+    [All_category].[title] AS [title], 
+    [All_category].[description] AS [description]
+    FROM [dbo].[All_category] AS [All_category]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="All_pictures" EntityType="Self.All_pictures" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [All_pictures].[picture_id] AS [picture_id], 
+    [All_pictures].[title] AS [title], 
+    [All_pictures].[picture] AS [picture], 
+    [All_pictures].[product_id] AS [product_id]
+    FROM [dbo].[All_pictures] AS [All_pictures]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="All_products" EntityType="Self.All_products" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [All_products].[title] AS [title], 
+    [All_products].[description] AS [description], 
+    [All_products].[price] AS [price], 
+    [All_products].[picture] AS [picture]
+    FROM [dbo].[All_products] AS [All_products]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="All_users_info" EntityType="Self.All_users_info" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [All_users_info].[user_id] AS [user_id], 
+    [All_users_info].[login] AS [login], 
+    [All_users_info].[first_name] AS [first_name], 
+    [All_users_info].[last_name] AS [last_name], 
+    [All_users_info].[middle_name] AS [middle_name], 
+    [All_users_info].[email] AS [email], 
+    [All_users_info].[phone] AS [phone], 
+    [All_users_info].[registration_date] AS [registration_date]
+    FROM [dbo].[All_users_info] AS [All_users_info]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="All_warhouses" EntityType="Self.All_warhouses" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [All_warhouses].[warehouse_id] AS [warehouse_id], 
+    [All_warhouses].[title] AS [title], 
+    [All_warhouses].[address] AS [address]
+    FROM [dbo].[All_warhouses] AS [All_warhouses]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="Get_products_total_quantity_for_each_category" EntityType="Self.Get_products_total_quantity_for_each_category" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [Get_products_total_quantity_for_each_category].[category] AS [category], 
+    [Get_products_total_quantity_for_each_category].[total_quantity] AS [total_quantity]
+    FROM [dbo].[Get_products_total_quantity_for_each_category] AS [Get_products_total_quantity_for_each_category]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="Get_total_quantity_for_each_product" EntityType="Self.Get_total_quantity_for_each_product" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [Get_total_quantity_for_each_product].[category] AS [category], 
+    [Get_total_quantity_for_each_product].[product] AS [product], 
+    [Get_total_quantity_for_each_product].[total_quantity] AS [total_quantity]
+    FROM [dbo].[Get_total_quantity_for_each_product] AS [Get_total_quantity_for_each_product]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="Top5_users_by_orders_count" EntityType="Self.Top5_users_by_orders_count" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [Top5_users_by_orders_count].[login] AS [login], 
+    [Top5_users_by_orders_count].[first_name] AS [first_name], 
+    [Top5_users_by_orders_count].[last_name] AS [last_name], 
+    [Top5_users_by_orders_count].[email] AS [email], 
+    [Top5_users_by_orders_count].[phone] AS [phone], 
+    [Top5_users_by_orders_count].[registration_date] AS [registration_date], 
+    [Top5_users_by_orders_count].[orders_count] AS [orders_count]
+    FROM [dbo].[Top5_users_by_orders_count] AS [Top5_users_by_orders_count]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="Users_by_orders_count" EntityType="Self.Users_by_orders_count" store:Type="Views" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [Users_by_orders_count].[login] AS [login], 
+    [Users_by_orders_count].[first_name] AS [first_name], 
+    [Users_by_orders_count].[last_name] AS [last_name], 
+    [Users_by_orders_count].[email] AS [email], 
+    [Users_by_orders_count].[phone] AS [phone], 
+    [Users_by_orders_count].[registration_date] AS [registration_date], 
+    [Users_by_orders_count].[orders_count] AS [orders_count]
+    FROM [dbo].[Users_by_orders_count] AS [Users_by_orders_count]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK_dbo_order_history_dbo_order_statuses_new_status_id" Association="Self.FK_dbo_order_history_dbo_order_statuses_new_status_id">
+            <End Role="order_statuses" EntitySet="order_statuses" />
+            <End Role="order_history" EntitySet="order_history" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_order_history_dbo_order_statuses_previous_status_id" Association="Self.FK_dbo_order_history_dbo_order_statuses_previous_status_id">
+            <End Role="order_statuses" EntitySet="order_statuses" />
+            <End Role="order_history" EntitySet="order_history" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_order_history_dbo_orders_order_id" Association="Self.FK_dbo_order_history_dbo_orders_order_id">
+            <End Role="orders" EntitySet="orders" />
+            <End Role="order_history" EntitySet="order_history" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_order_items_dbo_orders_order_id" Association="Self.FK_dbo_order_items_dbo_orders_order_id">
+            <End Role="orders" EntitySet="orders" />
+            <End Role="order_items" EntitySet="order_items" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_order_items_dbo_products_product_id" Association="Self.FK_dbo_order_items_dbo_products_product_id">
+            <End Role="products" EntitySet="products" />
+            <End Role="order_items" EntitySet="order_items" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_orders_dbo_order_statuses_status_id" Association="Self.FK_dbo_orders_dbo_order_statuses_status_id">
+            <End Role="order_statuses" EntitySet="order_statuses" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_orders_dbo_users_user_id" Association="Self.FK_dbo_orders_dbo_users_user_id">
+            <End Role="users" EntitySet="users" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_pictures_dbo_products_product_id" Association="Self.FK_dbo_pictures_dbo_products_product_id">
+            <End Role="products" EntitySet="products" />
+            <End Role="pictures" EntitySet="pictures" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_products_categories_dbo_categories_category_id" Association="Self.FK_dbo_products_categories_dbo_categories_category_id">
+            <End Role="categories" EntitySet="categories" />
+            <End Role="products_categories" EntitySet="products_categories" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_products_categories_dbo_products_product_id" Association="Self.FK_dbo_products_categories_dbo_products_product_id">
+            <End Role="products" EntitySet="products" />
+            <End Role="products_categories" EntitySet="products_categories" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_products_warehouses_dbo_products_product_id" Association="Self.FK_dbo_products_warehouses_dbo_products_product_id">
+            <End Role="products" EntitySet="products" />
+            <End Role="products_warehouses" EntitySet="products_warehouses" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_products_warehouses_dbo_warehouses_warehouse_id" Association="Self.FK_dbo_products_warehouses_dbo_warehouses_warehouse_id">
+            <End Role="warehouses" EntitySet="warehouses" />
+            <End Role="products_warehouses" EntitySet="products_warehouses" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="OnlineShopEkz_DBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="categories">
+          <Key>
+            <PropertyRef Name="category_id" />
+          </Key>
+          <Property Name="category_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="title" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="products" Relationship="Self.products_categories" FromRole="categories" ToRole="products" />
+        </EntityType>
+        <EntityType Name="order_history">
+          <Key>
+            <PropertyRef Name="history_id" />
+          </Key>
+          <Property Name="history_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="order_id" Type="Int32" Nullable="false" />
+          <Property Name="previous_status_id" Type="Int32" />
+          <Property Name="new_status_id" Type="Int32" Nullable="false" />
+          <Property Name="change_date" Type="DateTime" Precision="3" />
+          <Property Name="comment" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="order_statuses" Relationship="Self.FK_dbo_order_history_dbo_order_statuses_new_status_id" FromRole="order_history" ToRole="order_statuses" />
+          <NavigationProperty Name="order_statuses1" Relationship="Self.FK_dbo_order_history_dbo_order_statuses_previous_status_id" FromRole="order_history" ToRole="order_statuses" />
+          <NavigationProperty Name="orders" Relationship="Self.FK_dbo_order_history_dbo_orders_order_id" FromRole="order_history" ToRole="orders" />
+        </EntityType>
+        <EntityType Name="order_items">
+          <Key>
+            <PropertyRef Name="order_item_id" />
+          </Key>
+          <Property Name="order_item_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="order_id" Type="Int32" Nullable="false" />
+          <Property Name="product_id" Type="Int32" Nullable="false" />
+          <Property Name="quantity" Type="Int32" />
+          <Property Name="price" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <NavigationProperty Name="orders" Relationship="Self.FK_dbo_order_items_dbo_orders_order_id" FromRole="order_items" ToRole="orders" />
+          <NavigationProperty Name="products" Relationship="Self.FK_dbo_order_items_dbo_products_product_id" FromRole="order_items" ToRole="products" />
+        </EntityType>
+        <EntityType Name="order_statuses">
+          <Key>
+            <PropertyRef Name="status_id" />
+          </Key>
+          <Property Name="status_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="status_name" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="order_history" Relationship="Self.FK_dbo_order_history_dbo_order_statuses_new_status_id" FromRole="order_statuses" ToRole="order_history" />
+          <NavigationProperty Name="order_history1" Relationship="Self.FK_dbo_order_history_dbo_order_statuses_previous_status_id" FromRole="order_statuses" ToRole="order_history" />
+          <NavigationProperty Name="orders" Relationship="Self.FK_dbo_orders_dbo_order_statuses_status_id" FromRole="order_statuses" ToRole="orders" />
+        </EntityType>
+        <EntityType Name="orders">
+          <Key>
+            <PropertyRef Name="order_id" />
+          </Key>
+          <Property Name="order_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="user_id" Type="Int32" Nullable="false" />
+          <Property Name="order_date" Type="DateTime" Precision="3" />
+          <Property Name="total_amount" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="status_id" Type="Int32" Nullable="false" />
+          <Property Name="delivery_address" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="order_history" Relationship="Self.FK_dbo_order_history_dbo_orders_order_id" FromRole="orders" ToRole="order_history" />
+          <NavigationProperty Name="order_items" Relationship="Self.FK_dbo_order_items_dbo_orders_order_id" FromRole="orders" ToRole="order_items" />
+          <NavigationProperty Name="order_statuses" Relationship="Self.FK_dbo_orders_dbo_order_statuses_status_id" FromRole="orders" ToRole="order_statuses" />
+          <NavigationProperty Name="users" Relationship="Self.FK_dbo_orders_dbo_users_user_id" FromRole="orders" ToRole="users" />
+        </EntityType>
+        <EntityType Name="pictures">
+          <Key>
+            <PropertyRef Name="picture_id" />
+          </Key>
+          <Property Name="picture_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="title" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="picture" Type="Binary" MaxLength="Max" FixedLength="false" />
+          <Property Name="product_id" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="products" Relationship="Self.FK_dbo_pictures_dbo_products_product_id" FromRole="pictures" ToRole="products" />
+        </EntityType>
+        <EntityType Name="products">
+          <Key>
+            <PropertyRef Name="product_id" />
+          </Key>
+          <Property Name="product_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="title" Type="String" MaxLength="200" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="description" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="price" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="added_date" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="order_items" Relationship="Self.FK_dbo_order_items_dbo_products_product_id" FromRole="products" ToRole="order_items" />
+          <NavigationProperty Name="pictures" Relationship="Self.FK_dbo_pictures_dbo_products_product_id" FromRole="products" ToRole="pictures" />
+          <NavigationProperty Name="products_warehouses" Relationship="Self.FK_dbo_products_warehouses_dbo_products_product_id" FromRole="products" ToRole="products_warehouses" />
+          <NavigationProperty Name="categories" Relationship="Self.products_categories" FromRole="products" ToRole="categories" />
+        </EntityType>
+        <EntityType Name="products_warehouses">
+          <Key>
+            <PropertyRef Name="product_id" />
+            <PropertyRef Name="warehouse_id" />
+          </Key>
+          <Property Name="product_id" Type="Int32" Nullable="false" />
+          <Property Name="warehouse_id" Type="Int32" Nullable="false" />
+          <Property Name="quantity" Type="Int32" />
+          <NavigationProperty Name="products" Relationship="Self.FK_dbo_products_warehouses_dbo_products_product_id" FromRole="products_warehouses" ToRole="products" />
+          <NavigationProperty Name="warehouses" Relationship="Self.FK_dbo_products_warehouses_dbo_warehouses_warehouse_id" FromRole="products_warehouses" ToRole="warehouses" />
+        </EntityType>
+        <EntityType Name="users">
+          <Key>
+            <PropertyRef Name="user_id" />
+          </Key>
+          <Property Name="user_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="password" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="first_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="last_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="middle_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="email" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="registration_date" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="orders" Relationship="Self.FK_dbo_orders_dbo_users_user_id" FromRole="users" ToRole="orders" />
+        </EntityType>
+        <EntityType Name="warehouses">
+          <Key>
+            <PropertyRef Name="warehouse_id" />
+          </Key>
+          <Property Name="warehouse_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="title" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="address" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="products_warehouses" Relationship="Self.FK_dbo_products_warehouses_dbo_warehouses_warehouse_id" FromRole="warehouses" ToRole="products_warehouses" />
+        </EntityType>
+        <EntityType Name="All_users_info">
+          <Key>
+            <PropertyRef Name="user_id" />
+            <PropertyRef Name="login" />
+            <PropertyRef Name="first_name" />
+          </Key>
+          <Property Name="user_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="first_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="last_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="middle_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="email" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="registration_date" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="Get_products_total_quantity_for_each_category">
+          <Key>
+            <PropertyRef Name="category" />
+          </Key>
+          <Property Name="category" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="total_quantity" Type="Int32" />
+        </EntityType>
+        <EntityType Name="Get_total_quantity_for_each_product">
+          <Key>
+            <PropertyRef Name="category" />
+          </Key>
+          <Property Name="category" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="product" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="total_quantity" Type="Int32" />
+        </EntityType>
+        <EntityType Name="Top5_users_by_orders_count">
+          <Key>
+            <PropertyRef Name="login" />
+            <PropertyRef Name="first_name" />
+          </Key>
+          <Property Name="login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="first_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="last_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="email" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="registration_date" Type="DateTime" Precision="3" />
+          <Property Name="orders_count" Type="Int32" />
+        </EntityType>
+        <EntityType Name="Users_by_orders_count">
+          <Key>
+            <PropertyRef Name="login" />
+            <PropertyRef Name="first_name" />
+          </Key>
+          <Property Name="login" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="first_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="last_name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="email" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="phone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="registration_date" Type="DateTime" Precision="3" />
+          <Property Name="orders_count" Type="Int32" />
+        </EntityType>
+        <Association Name="FK_dbo_order_history_dbo_order_statuses_new_status_id">
+          <End Role="order_statuses" Type="Self.order_statuses" Multiplicity="1" />
+          <End Role="order_history" Type="Self.order_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="order_statuses">
+              <PropertyRef Name="status_id" />
+            </Principal>
+            <Dependent Role="order_history">
+              <PropertyRef Name="new_status_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_order_history_dbo_order_statuses_previous_status_id">
+          <End Role="order_statuses" Type="Self.order_statuses" Multiplicity="0..1" />
+          <End Role="order_history" Type="Self.order_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="order_statuses">
+              <PropertyRef Name="status_id" />
+            </Principal>
+            <Dependent Role="order_history">
+              <PropertyRef Name="previous_status_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_order_history_dbo_orders_order_id">
+          <End Role="orders" Type="Self.orders" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="order_history" Type="Self.order_history" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="orders">
+              <PropertyRef Name="order_id" />
+            </Principal>
+            <Dependent Role="order_history">
+              <PropertyRef Name="order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_order_items_dbo_orders_order_id">
+          <End Role="orders" Type="Self.orders" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="order_items" Type="Self.order_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="orders">
+              <PropertyRef Name="order_id" />
+            </Principal>
+            <Dependent Role="order_items">
+              <PropertyRef Name="order_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_order_items_dbo_products_product_id">
+          <End Role="products" Type="Self.products" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="order_items" Type="Self.order_items" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="products">
+              <PropertyRef Name="product_id" />
+            </Principal>
+            <Dependent Role="order_items">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_orders_dbo_order_statuses_status_id">
+          <End Role="order_statuses" Type="Self.order_statuses" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="order_statuses">
+              <PropertyRef Name="status_id" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="status_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_orders_dbo_users_user_id">
+          <End Role="users" Type="Self.users" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="orders" Type="Self.orders" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="users">
+              <PropertyRef Name="user_id" />
+            </Principal>
+            <Dependent Role="orders">
+              <PropertyRef Name="user_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_pictures_dbo_products_product_id">
+          <End Role="products" Type="Self.products" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="pictures" Type="Self.pictures" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="products">
+              <PropertyRef Name="product_id" />
+            </Principal>
+            <Dependent Role="pictures">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_products_warehouses_dbo_products_product_id">
+          <End Role="products" Type="Self.products" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="products_warehouses" Type="Self.products_warehouses" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="products">
+              <PropertyRef Name="product_id" />
+            </Principal>
+            <Dependent Role="products_warehouses">
+              <PropertyRef Name="product_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_dbo_products_warehouses_dbo_warehouses_warehouse_id">
+          <End Role="warehouses" Type="Self.warehouses" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="products_warehouses" Type="Self.products_warehouses" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="warehouses">
+              <PropertyRef Name="warehouse_id" />
+            </Principal>
+            <Dependent Role="products_warehouses">
+              <PropertyRef Name="warehouse_id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="products_categories">
+          <End Role="categories" Type="Self.categories" Multiplicity="*" />
+          <End Role="products" Type="Self.products" Multiplicity="*" />
+        </Association>
+        <EntityContainer Name="OnlineShopEkz_DBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="categories" EntityType="Self.categories" />
+          <EntitySet Name="order_history" EntityType="Self.order_history" />
+          <EntitySet Name="order_items" EntityType="Self.order_items" />
+          <EntitySet Name="order_statuses" EntityType="Self.order_statuses" />
+          <EntitySet Name="orders" EntityType="Self.orders" />
+          <EntitySet Name="pictures" EntityType="Self.pictures" />
+          <EntitySet Name="products" EntityType="Self.products" />
+          <EntitySet Name="products_warehouses" EntityType="Self.products_warehouses" />
+          <EntitySet Name="users" EntityType="Self.users" />
+          <EntitySet Name="warehouses" EntityType="Self.warehouses" />
+          <EntitySet Name="All_users_info" EntityType="Self.All_users_info" />
+          <EntitySet Name="Get_products_total_quantity_for_each_category" EntityType="Self.Get_products_total_quantity_for_each_category" />
+          <EntitySet Name="Get_total_quantity_for_each_product" EntityType="Self.Get_total_quantity_for_each_product" />
+          <EntitySet Name="Top5_users_by_orders_count" EntityType="Self.Top5_users_by_orders_count" />
+          <EntitySet Name="Users_by_orders_count" EntityType="Self.Users_by_orders_count" />
+          <AssociationSet Name="FK_dbo_order_history_dbo_order_statuses_new_status_id" Association="Self.FK_dbo_order_history_dbo_order_statuses_new_status_id">
+            <End Role="order_statuses" EntitySet="order_statuses" />
+            <End Role="order_history" EntitySet="order_history" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_order_history_dbo_order_statuses_previous_status_id" Association="Self.FK_dbo_order_history_dbo_order_statuses_previous_status_id">
+            <End Role="order_statuses" EntitySet="order_statuses" />
+            <End Role="order_history" EntitySet="order_history" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_order_history_dbo_orders_order_id" Association="Self.FK_dbo_order_history_dbo_orders_order_id">
+            <End Role="orders" EntitySet="orders" />
+            <End Role="order_history" EntitySet="order_history" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_order_items_dbo_orders_order_id" Association="Self.FK_dbo_order_items_dbo_orders_order_id">
+            <End Role="orders" EntitySet="orders" />
+            <End Role="order_items" EntitySet="order_items" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_order_items_dbo_products_product_id" Association="Self.FK_dbo_order_items_dbo_products_product_id">
+            <End Role="products" EntitySet="products" />
+            <End Role="order_items" EntitySet="order_items" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_orders_dbo_order_statuses_status_id" Association="Self.FK_dbo_orders_dbo_order_statuses_status_id">
+            <End Role="order_statuses" EntitySet="order_statuses" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_orders_dbo_users_user_id" Association="Self.FK_dbo_orders_dbo_users_user_id">
+            <End Role="users" EntitySet="users" />
+            <End Role="orders" EntitySet="orders" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_pictures_dbo_products_product_id" Association="Self.FK_dbo_pictures_dbo_products_product_id">
+            <End Role="products" EntitySet="products" />
+            <End Role="pictures" EntitySet="pictures" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_products_warehouses_dbo_products_product_id" Association="Self.FK_dbo_products_warehouses_dbo_products_product_id">
+            <End Role="products" EntitySet="products" />
+            <End Role="products_warehouses" EntitySet="products_warehouses" />
+          </AssociationSet>
+          <AssociationSet Name="FK_dbo_products_warehouses_dbo_warehouses_warehouse_id" Association="Self.FK_dbo_products_warehouses_dbo_warehouses_warehouse_id">
+            <End Role="warehouses" EntitySet="warehouses" />
+            <End Role="products_warehouses" EntitySet="products_warehouses" />
+          </AssociationSet>
+          <AssociationSet Name="products_categories" Association="Self.products_categories">
+            <End Role="categories" EntitySet="categories" />
+            <End Role="products" EntitySet="products" />
+          </AssociationSet>
+          <FunctionImport Name="Add_category">
+            <Parameter Name="title" Mode="In" Type="String" />
+            <Parameter Name="description" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Add_order">
+            <Parameter Name="user_id" Mode="In" Type="Int32" />
+            <Parameter Name="product_id" Mode="In" Type="Int32" />
+            <Parameter Name="quantity" Mode="In" Type="Int32" />
+            <Parameter Name="delivery_address" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Add_product">
+            <Parameter Name="title" Mode="In" Type="String" />
+            <Parameter Name="description" Mode="In" Type="String" />
+            <Parameter Name="price" Mode="In" Type="Decimal" />
+          </FunctionImport>
+          <FunctionImport Name="Add_products_categories">
+            <Parameter Name="product_id" Mode="In" Type="Int32" />
+            <Parameter Name="category_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Add_user">
+            <Parameter Name="login" Mode="In" Type="String" />
+            <Parameter Name="password" Mode="In" Type="String" />
+            <Parameter Name="first_name" Mode="In" Type="String" />
+            <Parameter Name="last_name" Mode="In" Type="String" />
+            <Parameter Name="middle_name" Mode="In" Type="String" />
+            <Parameter Name="email" Mode="In" Type="String" />
+            <Parameter Name="phone" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="Find_product_by_title_and_price_range" ReturnType="Collection(OnlineShopEkz_DBModel.Find_product_by_title_and_price_range_Result)">
+            <Parameter Name="title" Mode="In" Type="String" />
+            <Parameter Name="initial_price" Mode="In" Type="Decimal" />
+            <Parameter Name="final_price" Mode="In" Type="Decimal" />
+          </FunctionImport>
+          <FunctionImport Name="Get_product_by_category" ReturnType="Collection(String)">
+          <Parameter Name="category_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Get_products_paginated" ReturnType="Collection(OnlineShopEkz_DBModel.Get_products_paginated_Result)">
+            <Parameter Name="page_number" Mode="In" Type="Int32" />
+            <Parameter Name="page_size" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Get_products_total_quantity_for_two_categories" ReturnType="Collection(OnlineShopEkz_DBModel.Get_products_total_quantity_for_two_categories_Result)">
+            <Parameter Name="first_category_id" Mode="In" Type="Int32" />
+            <Parameter Name="second_category_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Get_quantity_by_product_id">
+            <Parameter Name="product_id" Mode="In" Type="Int32" />
+            <Parameter Name="quantity" Mode="InOut" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Orders_by_user_and_date_range" ReturnType="Collection(OnlineShopEkz_DBModel.Orders_by_user_and_date_range_Result)">
+            <Parameter Name="user_id" Mode="In" Type="Int32" />
+            <Parameter Name="initial_date" Mode="In" Type="DateTime" />
+            <Parameter Name="final_date" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <EntitySet Name="All_category" EntityType="OnlineShopEkz_DBModel.All_category" />
+          <EntitySet Name="All_pictures" EntityType="OnlineShopEkz_DBModel.All_pictures" />
+          <EntitySet Name="All_products" EntityType="OnlineShopEkz_DBModel.All_products" />
+          <EntitySet Name="All_warhouses" EntityType="OnlineShopEkz_DBModel.All_warhouses" />
+          <FunctionImport Name="Get_pictureBytes_by_product_id" ReturnType="Collection(Binary)">
+          <Parameter Name="product_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="Add_warehouse">
+            <Parameter Name="title" Mode="In" Type="String" />
+            <Parameter Name="address" Mode="In" Type="String" />
+          </FunctionImport>
+        </EntityContainer>
+        <ComplexType Name="Find_product_by_title_and_price_range_Result">
+          <Property Type="String" Name="title" Nullable="false" MaxLength="200" />
+          <Property Type="String" Name="description" Nullable="true" MaxLength="1000" />
+          <Property Type="Decimal" Name="price" Nullable="false" Precision="18" Scale="2" />
+        </ComplexType>
+        <ComplexType Name="Get_products_paginated_Result">
+          <Property Type="String" Name="title" Nullable="false" MaxLength="200" />
+          <Property Type="String" Name="description" Nullable="true" MaxLength="1000" />
+          <Property Type="Int32" Name="total_quantity" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Get_products_total_quantity_for_two_categories_Result">
+          <Property Type="String" Name="category" Nullable="false" MaxLength="100" />
+          <Property Type="Int32" Name="total_quantity" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="Orders_by_user_and_date_range_Result">
+          <Property Type="String" Name="last_name" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="first_name" Nullable="false" MaxLength="100" />
+          <Property Type="DateTime" Name="order_date" Nullable="true" Precision="23" />
+          <Property Type="Decimal" Name="total_amount" Nullable="true" Precision="18" Scale="2" />
+          <Property Type="String" Name="delivery_address" Nullable="true" MaxLength="500" />
+          <Property Type="String" Name="status" Nullable="true" />
+          <Property Type="String" Name="description" Nullable="true" />
+        </ComplexType>
+        <EntityType Name="All_category">
+          <Key>
+            <PropertyRef Name="category_id" />
+            <PropertyRef Name="title" />
+          </Key>
+          <Property Name="category_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="title" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="description" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="All_pictures">
+          <Key>
+            <PropertyRef Name="picture_id" />
+            <PropertyRef Name="title" />
+            <PropertyRef Name="product_id" />
+          </Key>
+          <Property Name="picture_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="title" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="picture" Type="Binary" MaxLength="Max" FixedLength="false" />
+          <Property Name="product_id" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="All_products">
+          <Key>
+            <PropertyRef Name="title" />
+            <PropertyRef Name="price" />
+          </Key>
+          <Property Name="title" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="description" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="price" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="picture" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="All_warhouses">
+          <Key>
+            <PropertyRef Name="warehouse_id" />
+            <PropertyRef Name="title" />
+            <PropertyRef Name="address" />
+          </Key>
+          <Property Name="warehouse_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="title" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="address" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+        </EntityType>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище OnlineShopEkz_DBModelContainer" CdmEntityContainer="OnlineShopEkz_DBEntities">
+          <EntitySetMapping Name="categories">
+            <EntityTypeMapping TypeName="OnlineShopEkz_DBModel.categories">
+              <MappingFragment StoreEntitySet="categories">
+                <ScalarProperty Name="category_id" ColumnName="category_id" />
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="description" ColumnName="description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="order_history">
+            <EntityTypeMapping TypeName="OnlineShopEkz_DBModel.order_history">
+              <MappingFragment StoreEntitySet="order_history">
+                <ScalarProperty Name="history_id" ColumnName="history_id" />
+                <ScalarProperty Name="order_id" ColumnName="order_id" />
+                <ScalarProperty Name="previous_status_id" ColumnName="previous_status_id" />
+                <ScalarProperty Name="new_status_id" ColumnName="new_status_id" />
+                <ScalarProperty Name="change_date" ColumnName="change_date" />
+                <ScalarProperty Name="comment" ColumnName="comment" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="order_items">
+            <EntityTypeMapping TypeName="OnlineShopEkz_DBModel.order_items">
+              <MappingFragment StoreEntitySet="order_items">
+                <ScalarProperty Name="order_item_id" ColumnName="order_item_id" />
+                <ScalarProperty Name="order_id" ColumnName="order_id" />
+                <ScalarProperty Name="product_id" ColumnName="product_id" />
+                <ScalarProperty Name="quantity" ColumnName="quantity" />
+                <ScalarProperty Name="price" ColumnName="price" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="order_statuses">
+            <EntityTypeMapping TypeName="OnlineShopEkz_DBModel.order_statuses">
+              <MappingFragment StoreEntitySet="order_statuses">
+                <ScalarProperty Name="status_id" ColumnName="status_id" />
+                <ScalarProperty Name="status_name" ColumnName="status_name" />
+                <ScalarProperty Name="description" ColumnName="description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="orders">
+            <EntityTypeMapping TypeName="OnlineShopEkz_DBModel.orders">
+              <MappingFragment StoreEntitySet="orders">
+                <ScalarProperty Name="order_id" ColumnName="order_id" />
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="order_date" ColumnName="order_date" />
+                <ScalarProperty Name="total_amount" ColumnName="total_amount" />
+                <ScalarProperty Name="status_id" ColumnName="status_id" />
+                <ScalarProperty Name="delivery_address" ColumnName="delivery_address" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="pictures">
+            <EntityTypeMapping TypeName="OnlineShopEkz_DBModel.pictures">
+              <MappingFragment StoreEntitySet="pictures">
+                <ScalarProperty Name="picture_id" ColumnName="picture_id" />
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="picture" ColumnName="picture" />
+                <ScalarProperty Name="product_id" ColumnName="product_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="products">
+            <EntityTypeMapping TypeName="OnlineShopEkz_DBModel.products">
+              <MappingFragment StoreEntitySet="products">
+                <ScalarProperty Name="product_id" ColumnName="product_id" />
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="price" ColumnName="price" />
+                <ScalarProperty Name="added_date" ColumnName="added_date" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="products_warehouses">
+            <EntityTypeMapping TypeName="OnlineShopEkz_DBModel.products_warehouses">
+              <MappingFragment StoreEntitySet="products_warehouses">
+                <ScalarProperty Name="product_id" ColumnName="product_id" />
+                <ScalarProperty Name="warehouse_id" ColumnName="warehouse_id" />
+                <ScalarProperty Name="quantity" ColumnName="quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="users">
+            <EntityTypeMapping TypeName="OnlineShopEkz_DBModel.users">
+              <MappingFragment StoreEntitySet="users">
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="login" ColumnName="login" />
+                <ScalarProperty Name="password" ColumnName="password" />
+                <ScalarProperty Name="first_name" ColumnName="first_name" />
+                <ScalarProperty Name="last_name" ColumnName="last_name" />
+                <ScalarProperty Name="middle_name" ColumnName="middle_name" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="registration_date" ColumnName="registration_date" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="warehouses">
+            <EntityTypeMapping TypeName="OnlineShopEkz_DBModel.warehouses">
+              <MappingFragment StoreEntitySet="warehouses">
+                <ScalarProperty Name="warehouse_id" ColumnName="warehouse_id" />
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="address" ColumnName="address" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="All_users_info">
+            <EntityTypeMapping TypeName="OnlineShopEkz_DBModel.All_users_info">
+              <MappingFragment StoreEntitySet="All_users_info">
+                <ScalarProperty Name="user_id" ColumnName="user_id" />
+                <ScalarProperty Name="login" ColumnName="login" />
+                <ScalarProperty Name="first_name" ColumnName="first_name" />
+                <ScalarProperty Name="last_name" ColumnName="last_name" />
+                <ScalarProperty Name="middle_name" ColumnName="middle_name" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="registration_date" ColumnName="registration_date" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Get_products_total_quantity_for_each_category">
+            <EntityTypeMapping TypeName="OnlineShopEkz_DBModel.Get_products_total_quantity_for_each_category">
+              <MappingFragment StoreEntitySet="Get_products_total_quantity_for_each_category">
+                <ScalarProperty Name="category" ColumnName="category" />
+                <ScalarProperty Name="total_quantity" ColumnName="total_quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Get_total_quantity_for_each_product">
+            <EntityTypeMapping TypeName="OnlineShopEkz_DBModel.Get_total_quantity_for_each_product">
+              <MappingFragment StoreEntitySet="Get_total_quantity_for_each_product">
+                <ScalarProperty Name="category" ColumnName="category" />
+                <ScalarProperty Name="product" ColumnName="product" />
+                <ScalarProperty Name="total_quantity" ColumnName="total_quantity" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Top5_users_by_orders_count">
+            <EntityTypeMapping TypeName="OnlineShopEkz_DBModel.Top5_users_by_orders_count">
+              <MappingFragment StoreEntitySet="Top5_users_by_orders_count">
+                <ScalarProperty Name="login" ColumnName="login" />
+                <ScalarProperty Name="first_name" ColumnName="first_name" />
+                <ScalarProperty Name="last_name" ColumnName="last_name" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="registration_date" ColumnName="registration_date" />
+                <ScalarProperty Name="orders_count" ColumnName="orders_count" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Users_by_orders_count">
+            <EntityTypeMapping TypeName="OnlineShopEkz_DBModel.Users_by_orders_count">
+              <MappingFragment StoreEntitySet="Users_by_orders_count">
+                <ScalarProperty Name="login" ColumnName="login" />
+                <ScalarProperty Name="first_name" ColumnName="first_name" />
+                <ScalarProperty Name="last_name" ColumnName="last_name" />
+                <ScalarProperty Name="email" ColumnName="email" />
+                <ScalarProperty Name="phone" ColumnName="phone" />
+                <ScalarProperty Name="registration_date" ColumnName="registration_date" />
+                <ScalarProperty Name="orders_count" ColumnName="orders_count" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="products_categories" TypeName="OnlineShopEkz_DBModel.products_categories" StoreEntitySet="products_categories">
+            <EndProperty Name="categories">
+              <ScalarProperty Name="category_id" ColumnName="category_id" />
+            </EndProperty>
+            <EndProperty Name="products">
+              <ScalarProperty Name="product_id" ColumnName="product_id" />
+            </EndProperty>
+          </AssociationSetMapping>
+          <FunctionImportMapping FunctionImportName="Add_category" FunctionName="Хранилище OnlineShopEkz_DBModel.Add_category" />
+          <FunctionImportMapping FunctionImportName="Add_order" FunctionName="Хранилище OnlineShopEkz_DBModel.Add_order" />
+          <FunctionImportMapping FunctionImportName="Add_product" FunctionName="Хранилище OnlineShopEkz_DBModel.Add_product" />
+          <FunctionImportMapping FunctionImportName="Add_products_categories" FunctionName="Хранилище OnlineShopEkz_DBModel.Add_products_categories" />
+          <FunctionImportMapping FunctionImportName="Add_user" FunctionName="Хранилище OnlineShopEkz_DBModel.Add_user" />
+          <FunctionImportMapping FunctionImportName="Find_product_by_title_and_price_range" FunctionName="Хранилище OnlineShopEkz_DBModel.Find_product_by_title_and_price_range">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="OnlineShopEkz_DBModel.Find_product_by_title_and_price_range_Result">
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="price" ColumnName="price" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Get_product_by_category" FunctionName="Хранилище OnlineShopEkz_DBModel.Get_product_by_category" />
+          <FunctionImportMapping FunctionImportName="Get_products_paginated" FunctionName="Хранилище OnlineShopEkz_DBModel.Get_products_paginated">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="OnlineShopEkz_DBModel.Get_products_paginated_Result">
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="total_quantity" ColumnName="total_quantity" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Get_products_total_quantity_for_two_categories" FunctionName="Хранилище OnlineShopEkz_DBModel.Get_products_total_quantity_for_two_categories">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="OnlineShopEkz_DBModel.Get_products_total_quantity_for_two_categories_Result">
+                <ScalarProperty Name="category" ColumnName="category" />
+                <ScalarProperty Name="total_quantity" ColumnName="total_quantity" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="Get_quantity_by_product_id" FunctionName="Хранилище OnlineShopEkz_DBModel.Get_quantity_by_product_id" />
+          <FunctionImportMapping FunctionImportName="Orders_by_user_and_date_range" FunctionName="Хранилище OnlineShopEkz_DBModel.Orders_by_user_and_date_range">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="OnlineShopEkz_DBModel.Orders_by_user_and_date_range_Result">
+                <ScalarProperty Name="last_name" ColumnName="last_name" />
+                <ScalarProperty Name="first_name" ColumnName="first_name" />
+                <ScalarProperty Name="order_date" ColumnName="order_date" />
+                <ScalarProperty Name="total_amount" ColumnName="total_amount" />
+                <ScalarProperty Name="delivery_address" ColumnName="delivery_address" />
+                <ScalarProperty Name="status" ColumnName="status" />
+                <ScalarProperty Name="description" ColumnName="description" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <EntitySetMapping Name="All_category">
+            <EntityTypeMapping TypeName="OnlineShopEkz_DBModel.All_category">
+              <MappingFragment StoreEntitySet="All_category">
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="category_id" ColumnName="category_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="All_pictures">
+            <EntityTypeMapping TypeName="OnlineShopEkz_DBModel.All_pictures">
+              <MappingFragment StoreEntitySet="All_pictures">
+                <ScalarProperty Name="product_id" ColumnName="product_id" />
+                <ScalarProperty Name="picture" ColumnName="picture" />
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="picture_id" ColumnName="picture_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="All_products">
+            <EntityTypeMapping TypeName="OnlineShopEkz_DBModel.All_products">
+              <MappingFragment StoreEntitySet="All_products">
+                <ScalarProperty Name="picture" ColumnName="picture" />
+                <ScalarProperty Name="price" ColumnName="price" />
+                <ScalarProperty Name="description" ColumnName="description" />
+                <ScalarProperty Name="title" ColumnName="title" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="All_warhouses">
+            <EntityTypeMapping TypeName="OnlineShopEkz_DBModel.All_warhouses">
+              <MappingFragment StoreEntitySet="All_warhouses">
+                <ScalarProperty Name="address" ColumnName="address" />
+                <ScalarProperty Name="title" ColumnName="title" />
+                <ScalarProperty Name="warehouse_id" ColumnName="warehouse_id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="Get_pictureBytes_by_product_id" FunctionName="Хранилище OnlineShopEkz_DBModel.Get_pictureBytes_by_product_id" />
+          <FunctionImportMapping FunctionImportName="Add_warehouse" FunctionName="Хранилище OnlineShopEkz_DBModel.Add_warehouse" />
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>
